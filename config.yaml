@@ -1,0 +1,238 @@
+# Mandarin Orange Defect Detection Configuration
+
+# Model Configuration
+model:
+  # Path to YOLOX experiment configuration file
+  exp_file: null  # e.g., "YOLOX/exps/default/yolox_s.py"
+
+  # Path to model checkpoint
+  checkpoint: null  # e.g., "weights/best_ckpt.pth"
+
+  # Inference device: "cpu" or "gpu"
+  device: "cpu"
+
+  # Detection confidence threshold (0.0 - 1.0)
+  confidence_threshold: 0.3
+
+  # Non-Maximum Suppression threshold (0.0 - 1.0)
+  nms_threshold: 0.3
+
+  # Input image size (pixels)
+  input_size: null  # null for default, or specify (e.g., 640)
+
+  # Use FP16 half-precision inference (GPU only)
+  fp16: false
+
+  # Fuse conv and batch norm layers for speedup
+  fuse: false
+
+  # Legacy mode for older YOLOX versions
+  legacy: false
+
+# Camera Configuration
+camera:
+  # Camera type: "webcam", "teli", or "file"
+  type: "webcam"
+
+  # Webcam device ID
+  webcam_id: 0
+
+  # Industrial camera (Teli) settings
+  teli:
+    # Frame rate (FPS)
+    frame_rate: 30
+
+    # Trigger mode
+    trigger_mode: "off"
+
+  # Video/Image file path
+  file_path: null
+
+# Tracking Configuration
+tracking:
+  # Multi-object tracker settings
+  tracker_type: "motpy"
+
+  # Maximum number of frames to keep track without detection
+  max_lost_frames: 30
+
+  # Minimum consecutive detections for track confirmation
+  min_detection_confidence: 3
+
+# Conveyor Configuration
+conveyor:
+  # Number of positions along conveyor belt
+  num_positions: 16
+
+  # Position mapping based on Y-axis coordinates
+  # The system divides the image height into N positions
+  position_mapping:
+    method: "y_axis"  # Options: "y_axis", "x_axis", "custom"
+
+  # Class mapping
+  # 0: Good fruit (standard)
+  # 1: Kizu (scratches/damage)
+  # 2: Mold defects
+  # 3: Koku (discoloration)
+  class_names:
+    0: "Good"
+    1: "Kizu"
+    2: "Mold"
+    3: "Koku"
+
+# PLC Integration
+plc:
+  # Enable/disable PLC communication
+  enabled: false
+
+  # PLC TCP connection settings
+  tcp:
+    # PLC IP address
+    host: "192.168.0.10"
+
+    # PLC port
+    port: 5001
+
+    # Connection timeout (seconds)
+    timeout: 5
+
+    # Retry attempts on connection failure
+    max_retries: 3
+
+  # Data transmission settings
+  transmission:
+    # Send interval (frames)
+    send_interval: 1
+
+    # Data format
+    format: "position_string"  # Position string for defect locations
+
+# Output Configuration
+output:
+  # Save results to video file
+  save_video: false
+
+  # Save individual frames
+  save_frames: false
+
+  # Save tracking data to CSV
+  save_csv: false
+
+  # Output directory
+  output_dir: "outputs"
+
+  # Video output settings
+  video:
+    # Output codec (e.g., "mp4v", "XVID", "H264")
+    codec: "mp4v"
+
+    # Output FPS
+    fps: 30
+
+    # Output filename pattern
+    filename_pattern: "output_{timestamp}.mp4"
+
+  # Frame output settings
+  frames:
+    # Output format (e.g., "png", "jpg")
+    format: "png"
+
+    # Filename pattern
+    filename_pattern: "frame_{frame_num:06d}.png"
+
+  # CSV output settings
+  csv:
+    # Filename pattern
+    filename_pattern: "tracking_{timestamp}.csv"
+
+    # Include headers
+    include_headers: true
+
+    # Columns to export
+    columns:
+      - "frame_number"
+      - "track_id"
+      - "class_id"
+      - "class_name"
+      - "bbox_x1"
+      - "bbox_y1"
+      - "bbox_x2"
+      - "bbox_y2"
+      - "confidence"
+      - "position"
+
+# Visualization Configuration
+visualization:
+  # Display results in real-time
+  display: true
+
+  # Bounding box settings
+  bbox:
+    # Line thickness (pixels)
+    thickness: 2
+
+    # Color mapping by class (BGR format)
+    colors:
+      0: [0, 255, 0]      # Green for good fruit
+      1: [0, 165, 255]    # Orange for kizu
+      2: [0, 0, 255]      # Red for mold
+      3: [255, 255, 0]    # Cyan for koku
+
+  # Text settings
+  text:
+    # Font scale
+    font_scale: 0.5
+
+    # Font thickness
+    thickness: 2
+
+    # Show class names
+    show_class: true
+
+    # Show track IDs
+    show_id: true
+
+    # Show confidence scores
+    show_confidence: true
+
+    # Show position numbers
+    show_position: true
+
+  # Tracking trail settings
+  trail:
+    # Enable tracking trails
+    enabled: false
+
+    # Trail length (frames)
+    length: 30
+
+    # Trail thickness
+    thickness: 2
+
+# Logging Configuration
+logging:
+  # Log level: "DEBUG", "INFO", "WARNING", "ERROR"
+  level: "INFO"
+
+  # Log to file
+  log_to_file: false
+
+  # Log file path
+  log_file: "logs/detection.log"
+
+  # Log format
+  format: "<green>{time:YYYY-MM-DD HH:mm:ss}</green> | <level>{level: <8}</level> | <cyan>{name}</cyan>:<cyan>{function}</cyan>:<cyan>{line}</cyan> - <level>{message}</level>"
+
+# Performance Configuration
+performance:
+  # Number of warmup iterations before timing
+  warmup_iterations: 10
+
+  # Benchmark mode (measure and report FPS)
+  benchmark: false
+
+  # Skip frames for processing (process every Nth frame)
+  skip_frames: 0
+
+  # Maximum queue size for frame buffer
+  max_queue_size: 30

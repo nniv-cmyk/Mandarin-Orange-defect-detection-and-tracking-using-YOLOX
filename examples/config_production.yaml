@@ -1,0 +1,104 @@
+# Production Configuration
+# Use this configuration for deployment in production environment
+
+model:
+  exp_file: "../YOLOX/exps/default/yolox_s.py"
+  checkpoint: "../weights/best_ckpt.pth"
+  device: "gpu"  # Use GPU for production
+  confidence_threshold: 0.5  # Higher threshold for production
+  nms_threshold: 0.3
+  input_size: null
+  fp16: true  # Enable FP16 for faster inference
+  fuse: true  # Fuse layers for speedup
+  legacy: false
+
+camera:
+  type: "teli"  # Use industrial camera
+  teli:
+    frame_rate: 30
+    trigger_mode: "off"
+  webcam_id: 0
+  file_path: null
+
+tracking:
+  tracker_type: "motpy"
+  max_lost_frames: 30
+  min_detection_confidence: 3
+
+conveyor:
+  num_positions: 16
+  position_mapping:
+    method: "y_axis"
+  class_names:
+    0: "Good"
+    1: "Kizu"
+    2: "Mold"
+    3: "Koku"
+
+plc:
+  enabled: true  # Enable PLC communication
+  tcp:
+    host: "192.168.0.10"
+    port: 5001
+    timeout: 5
+    max_retries: 3
+  transmission:
+    send_interval: 1
+    format: "position_string"
+
+output:
+  save_video: true
+  save_frames: false
+  save_csv: true
+  output_dir: "outputs_production"
+  video:
+    codec: "mp4v"
+    fps: 30
+    filename_pattern: "production_{timestamp}.mp4"
+  csv:
+    filename_pattern: "production_tracking_{timestamp}.csv"
+    include_headers: true
+    columns:
+      - "frame_number"
+      - "track_id"
+      - "class_id"
+      - "class_name"
+      - "bbox_x1"
+      - "bbox_y1"
+      - "bbox_x2"
+      - "bbox_y2"
+      - "confidence"
+      - "position"
+
+visualization:
+  display: true
+  bbox:
+    thickness: 3
+    colors:
+      0: [0, 255, 0]      # Green for good
+      1: [0, 165, 255]    # Orange for kizu
+      2: [0, 0, 255]      # Red for mold
+      3: [255, 255, 0]    # Cyan for koku
+  text:
+    font_scale: 0.5
+    thickness: 2
+    show_class: true
+    show_id: true
+    show_confidence: false  # Hide confidence in production
+    show_position: true
+  trail:
+    enabled: false  # Disable trails for cleaner output
+    length: 30
+    thickness: 2
+
+logging:
+  level: "INFO"  # Less verbose for production
+  log_to_file: true
+  log_file: "logs/production_detection.log"
+  format: "<green>{time:YYYY-MM-DD HH:mm:ss}</green> | <level>{level: <8}</level> | <level>{message}</level>"
+
+performance:
+  warmup_iterations: 10
+  benchmark: false
+  skip_frames: 0
+  max_queue_size: 30

@@ -1,0 +1,87 @@
+# Development Configuration
+# Use this configuration for testing and development
+
+model:
+  exp_file: "../YOLOX/exps/default/yolox_s.py"
+  checkpoint: "../weights/yolox_s.pth"
+  device: "cpu"  # Use CPU for development
+  confidence_threshold: 0.3  # Lower threshold to see more detections
+  nms_threshold: 0.3
+  input_size: null
+  fp16: false  # Disable FP16 for CPU
+  fuse: false
+  legacy: false
+
+camera:
+  type: "webcam"
+  webcam_id: 0
+  file_path: null
+
+tracking:
+  tracker_type: "motpy"
+  max_lost_frames: 30
+  min_detection_confidence: 3
+
+conveyor:
+  num_positions: 16
+  position_mapping:
+    method: "y_axis"
+  class_names:
+    0: "Good"
+    1: "Kizu"
+    2: "Mold"
+    3: "Koku"
+
+plc:
+  enabled: false  # Disable PLC for development
+  tcp:
+    host: "192.168.0.10"
+    port: 5001
+    timeout: 5
+    max_retries: 3
+
+output:
+  save_video: true
+  save_frames: false
+  save_csv: true
+  output_dir: "outputs_dev"
+  video:
+    codec: "mp4v"
+    fps: 30
+    filename_pattern: "dev_output_{timestamp}.mp4"
+  csv:
+    filename_pattern: "dev_tracking_{timestamp}.csv"
+    include_headers: true
+
+visualization:
+  display: true
+  bbox:
+    thickness: 2
+    colors:
+      0: [0, 255, 0]
+      1: [0, 165, 255]
+      2: [0, 0, 255]
+      3: [255, 255, 0]
+  text:
+    font_scale: 0.6
+    thickness: 2
+    show_class: true
+    show_id: true
+    show_confidence: true
+    show_position: true
+  trail:
+    enabled: true
+    length: 30
+    thickness: 2
+
+logging:
+  level: "DEBUG"  # Verbose logging for development
+  log_to_file: true
+  log_file: "logs/dev_detection.log"
+  format: "<green>{time:YYYY-MM-DD HH:mm:ss}</green> | <level>{level: <8}</level> | <cyan>{name}</cyan>:<cyan>{function}</cyan>:<cyan>{line}</cyan> - <level>{message}</level>"
+
+performance:
+  warmup_iterations: 5
+  benchmark: true  # Enable benchmarking
+  skip_frames: 0
+  max_queue_size: 10

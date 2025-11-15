@@ -1,0 +1,157 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mandarin-orange-defect-detection"
+version = "1.0.0"
+description = "Real-time mandarin orange defect detection and tracking using YOLOX"
+readme = "README.md"
+requires-python = ">=3.7"
+license = {text = "MIT"}
+authors = [
+    {name = "Your Name", email = "your.email@example.com"}
+]
+keywords = [
+    "computer-vision",
+    "object-detection",
+    "yolox",
+    "quality-control",
+    "fruit-detection",
+    "defect-detection",
+    "industrial-automation",
+    "multi-object-tracking"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+
+dependencies = [
+    "torch>=1.7.0",
+    "torchvision>=0.8.0",
+    "opencv-python>=4.5.0",
+    "Pillow>=8.0.0",
+    "numpy>=1.19.0",
+    "loguru>=0.5.0",
+    "tqdm>=4.50.0",
+    "filterpy>=1.4.5",
+    "scipy>=1.5.0",
+    "pandas>=1.1.0",
+    "PyYAML>=5.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "black>=22.0.0",
+    "flake8>=4.0.0",
+    "mypy>=0.900",
+    "pytest>=6.0.0",
+    "pytest-cov>=2.12.0",
+    "isort>=5.10.0",
+]
+
+industrial = [
+    "pytelicam>=0.1.0",
+]
+
+all = [
+    "mandarin-orange-defect-detection[dev,industrial]",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/Mandarin-Orange-defect-detection-and-tracking-using-YOLOX"
+Documentation = "https://github.com/yourusername/Mandarin-Orange-defect-detection-and-tracking-using-YOLOX#readme"
+Repository = "https://github.com/yourusername/Mandarin-Orange-defect-detection-and-tracking-using-YOLOX"
+"Bug Tracker" = "https://github.com/yourusername/Mandarin-Orange-defect-detection-and-tracking-using-YOLOX/issues"
+
+# Black configuration
+[tool.black]
+line-length = 100
+target-version = ['py37', 'py38', 'py39', 'py310']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | venv
+  | _build
+  | buck-out
+  | build
+  | dist
+  | YOLOX
+  | motpy
+)/
+'''
+
+# isort configuration
+[tool.isort]
+profile = "black"
+line_length = 100
+skip = ["YOLOX", "motpy", "venv", ".venv"]
+known_third_party = ["torch", "cv2", "numpy", "PIL", "loguru", "motpy", "yolox"]
+
+# mypy configuration
+[tool.mypy]
+python_version = "3.7"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+exclude = [
+    'YOLOX',
+    'motpy',
+    'venv',
+    '.venv',
+]
+
+# pytest configuration
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-ra -q --strict-markers --cov=. --cov-report=term-missing"
+testpaths = [
+    "tests",
+]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+# coverage configuration
+[tool.coverage.run]
+source = ["."]
+omit = [
+    "*/tests/*",
+    "*/test_*",
+    "*/__pycache__/*",
+    "*/venv/*",
+    "*/.venv/*",
+    "*/YOLOX/*",
+    "*/motpy/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+]
+
+# flake8 configuration (in .flake8 file, as flake8 doesn't support pyproject.toml yet)
+# See .flake8 file for configuration
